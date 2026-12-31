@@ -1,0 +1,46 @@
+# Luneta — Repositórios Oficiais Linux (APT, RPM e AUR)
+
+Pacotes e repositórios oficiais do aplicativo desktop **Luneta** para Linux (`x86_64` / `amd64`), leitor de quadrinhos digitais, webtoons e mangás independentes.
+
+- **Site oficial:** https://luneta.online
+- **Leitor web:** https://app.luneta.online
+- **Downloads diretos (`.deb`, `.rpm`, `.AppImage`):** https://luneta.online/downloads/
+- **Fingerprint GPG (APT):** `53A7840FF71637237D02F1BC31EC4C21AC092624`
+
+---
+
+## 1. Debian, Ubuntu, Linux Mint, Pop!_OS (APT — assinado com GPG)
+
+```bash
+curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/luneta-archive-keyring.gpg \
+  | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
+
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://magnopiro-oficial.github.io/luneta-linux-repo/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/luneta.list
+
+sudo apt update
+sudo apt install luneta
+```
+
+---
+
+## 2. Fedora, RHEL, Rocky, AlmaLinux, openSUSE (RPM / DNF)
+
+```bash
+sudo curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/rpm/luneta.repo \
+  -o /etc/yum.repos.d/luneta.repo
+
+sudo dnf install luneta
+```
+
+---
+
+## 3. Arch Linux, Manjaro, EndeavourOS (AUR / `makepkg`)
+
+```bash
+git clone https://github.com/Magnopiro-oficial/luneta-linux-repo.git
+cd luneta-linux-repo/aur/luneta-bin
+makepkg -si
+```
+
+> Os arquivos `PKGBUILD` e `.SRCINFO` em `aur/luneta-bin/` também estão prontos para envio ao `aur.archlinux.org/luneta-bin.git`.

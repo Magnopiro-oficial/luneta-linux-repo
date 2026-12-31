@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Luneta
+Label: Luneta
+Suite: stable
+Codename: stable
+Version: 0.1.0
+Architectures: amd64
+Components: main
+Description: Official APT repository for Luneta Linux desktop reader
+Date: Thu, 31 Dec 2026 05:16:08 UTC
+MD5Sum:
+ 1927c1b5f355ccc23aadbcd3cd07704c              486 main/binary-amd64/Packages
+ 6088cd12fc30241026cbe3fa884a2e18              384 main/binary-amd64/Packages.gz
+SHA1:
+ 55396612c5fafe02aaac8c38a92dd7b6ea198d38              486 main/binary-amd64/Packages
+ cbd1e031794a9d9e08f1810f1f3380c5c3265121              384 main/binary-amd64/Packages.gz
+SHA256:
+ d4f10e30206d9d37d1dfc15809a676e54b18f4116a3cf37ce68c3679130e5ee4              486 main/binary-amd64/Packages
+ 9ca70e7d125d96aa4d1e838fbf8d17ee2a75e0886747aba479a4eb543e3f477e              384 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEIp19Z285xThSBgjZF1lK3W2jhkwFAms15RgACgkQF1lK3W2j
+hkxIPA/+PsmC6sUaoLkflxL82V+KGQdtY0qELnw8QWkAipgimE7YPa3ORKqc6KCe
+alG/XY8CNZH9nRQ/GoniDcwAKPajKqQEFveqdR/fDcj7bhynx+GkOQMDDojetiTS
+3cMV2oV+C6AJ0wdETCorTfhlLU4S7xNGdC3/rRTleXdfZKeBv3xXwYKqMcsIOjWc
+GjUCVHUA+0xrqSpcj2OIyT2H2GPvC7p37qnQ4oC+bC0lIq54CFsrwWrxLNhZlMN3
+Gwu4Wd+6RAuTTWqprdXiEIn9aOmvqDkUqM7PLL8ofKdwqfUfqel683kp1CJfLrVW
+LuHExNCVmSoekybORV/dhAwhO5r818CKsbReapBXSMZT9C5aq5p+9+blwHRUaJFM
+xcEYuH914lW2Mc6cXewWTRM8emgapT9zhnlfXjpsFVx/92DdGr0nQRYL30SCJA8p
+ivqBNLSDBcRBrQFvoRZtSzgEH44iYVUVqAnc4AJV/DDANc2xuP48gI7Pe3Od1tWG
+am+LSPlGW38ZC/abUgbOTFd8qKpHtPR9jLgdf1Hb2Zdv4IQy2fov2Cobe8MCTwdV
+fhPFF5655JFxAXiJjM2DvbQ0FND/YMJ8E7dQx1IC3pwWfU50t2wCNHSai8Pno5SU
+6JksL/Ac5RzmIU/EgBh+rhdoqUjfXqmQK7GkdN7mg8fydBZO5zM=
+=g1UI
+-----END PGP SIGNATURE-----

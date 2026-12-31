@@ -1,0 +1,15 @@
+Package: luneta
+Version: 0.1.0
+Architecture: amd64
+Maintainer: luneta
+Installed-Size: 10404
+Depends: libayatana-appindicator3-1, libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: pool/main/l/luneta/luneta-0.1.0-linux-amd64.deb
+Size: 6338908
+MD5sum: 18eb211666345f42c04d0af9ebeada83
+SHA1: 88f6e41ce026e0867e174164bff905cf486c4762
+SHA256: d1b2d30887c812076f415fe8c53aba5b452d577e92ecfb3eade74c324b23ae9f
+Priority: optional
+Description: Leitura de quadrinhos digitais, webtoons e mangás
+ (none)
+

@@ -1,0 +1,17 @@
+pkgbase = luneta-bin
+	pkgdesc = Leitor desktop de quadrinhos digitais, webtoons e mangás independentes da Luneta
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://luneta.online
+	arch = x86_64
+	license = LicenseRef-proprietary
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	provides = luneta
+	conflicts = luneta
+	options = !strip
+	source = luneta-0.1.0-linux-amd64.deb::https://luneta.online/downloads/luneta-0.1.0-linux-amd64.deb
+	sha256sums = d1b2d30887c812076f415fe8c53aba5b452d577e92ecfb3eade74c324b23ae9f
+
+pkgname = luneta-bin

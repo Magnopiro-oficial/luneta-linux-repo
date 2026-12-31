@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luneta — Repositórios Linux (APT, RPM e AUR)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #18181b; }
+    pre { background: #18181b; color: #f4f4f5; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+    h1, h2 { line-height: 1.25; }
+    a { color: #0f172a; }
+  </style>
+</head>
+<body>
+  <h1>Luneta — Repositórios Oficiais Linux</h1>
+  <p>Instale o aplicativo desktop da <a href="https://luneta.online">Luneta</a> via APT, DNF/RPM ou Arch Linux.</p>
+
+  <h2>Debian / Ubuntu / Mint (APT)</h2>
+  <pre><code>curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/luneta-archive-keyring.gpg | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://magnopiro-oficial.github.io/luneta-linux-repo/apt stable main" | sudo tee /etc/apt/sources.list.d/luneta.list
+sudo apt update &amp;&amp; sudo apt install luneta</code></pre>
+
+  <h2>Fedora / RHEL / openSUSE (RPM / DNF)</h2>
+  <pre><code>sudo curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/rpm/luneta.repo -o /etc/yum.repos.d/luneta.repo
+sudo dnf install luneta</code></pre>
+
+  <h2>Arch Linux (PKGBUILD / AUR)</h2>
+  <pre><code>git clone https://github.com/Magnopiro-oficial/luneta-linux-repo.git
+cd luneta-linux-repo/aur/luneta-bin
+makepkg -si</code></pre>
+
+  <p><a href="luneta-archive-keyring.asc">Chave GPG pública (.asc)</a> · <a href="https://github.com/Magnopiro-oficial/luneta-linux-repo">Repositório no GitHub</a></p>
+</body>
+</html>
