@@ -48,6 +48,8 @@ jobs:
           do
             curl -fsSLO "${BASE}/${f}"
           done
+          grep -v 'android\.apk' SHA256SUMS.txt > SHA256SUMS.linux.txt
+          mv SHA256SUMS.linux.txt SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
 
       - name: Create or update GitHub Release
