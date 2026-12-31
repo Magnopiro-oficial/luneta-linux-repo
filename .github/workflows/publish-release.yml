@@ -1,0 +1,81 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de release (ex: v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Download and verify official Linux packages
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          mkdir -p release-assets
+          cd release-assets
+          BASE="https://luneta.online/downloads"
+          for f in \
+            "luneta-${VERSION}-linux-amd64.deb" \
+            "luneta-${VERSION}-linux-amd64.deb.sig" \
+            "luneta-${VERSION}-linux-x86_64.rpm" \
+            "luneta-${VERSION}-linux-x86_64.rpm.sig" \
+            "luneta-${VERSION}-linux-x86_64.AppImage" \
+            "luneta-${VERSION}-linux-x86_64.AppImage.sig" \
+            "latest.json" \
+            "SHA256SUMS.txt"
+          do
+            curl -fsSLO "${BASE}/${f}"
+          done
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          printf '%s\n' \
+            "## Luneta Desktop ${VERSION} (Linux x86_64)" \
+            "" \
+            "Pacotes oficiais verificados por SHA-256 do leitor desktop da [Luneta](https://luneta.online) para Linux (\`x86_64\` / \`amd64\`), com atualizações assinadas." \
+            "" \
+            "### Artefatos incluídos" \
+            "- \`luneta-${VERSION}-linux-amd64.deb\` — Debian, Ubuntu, Linux Mint, Pop!_OS" \
+            "- \`luneta-${VERSION}-linux-x86_64.rpm\` — Fedora, RHEL, Rocky, AlmaLinux, openSUSE" \
+            "- \`luneta-${VERSION}-linux-x86_64.AppImage\` — Pacote portátil para qualquer distro Linux" \
+            "- Assinaturas \`.sig\`, \`latest.json\` e \`SHA256SUMS.txt\`" \
+            "" \
+            "### Instalação via repositório oficial" \
+            "Veja os comandos de instalação para **APT**, **RPM/DNF**, **Arch/AUR**, **AppImage** e **NixOS Flake** no [README](https://github.com/Magnopiro-oficial/luneta-linux-repo#readme)." \
+            > release-notes.md
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" release-assets/* --clobber
+            gh release edit "${TAG}" --title "Luneta Desktop ${TAG}" --notes-file release-notes.md
+          else
+            gh release create "${TAG}" release-assets/* \
+              --title "Luneta Desktop ${TAG}" \
+              --notes-file release-notes.md
+          fi

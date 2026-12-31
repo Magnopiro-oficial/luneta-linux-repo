@@ -6,14 +6,16 @@ pkgdesc="Leitor desktop de quadrinhos digitais, webtoons e mangás independentes
 arch=('x86_64')
 url="https://luneta.online"
 license=('LicenseRef-proprietary')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'hicolor-icon-theme')
 provides=('luneta')
 conflicts=('luneta')
 options=('!strip')
+noextract=("luneta-${pkgver}-linux-amd64.deb")
 source=("luneta-${pkgver}-linux-amd64.deb::https://luneta.online/downloads/luneta-${pkgver}-linux-amd64.deb")
 sha256sums=('d1b2d30887c812076f415fe8c53aba5b452d577e92ecfb3eade74c324b23ae9f')
 
 package() {
-  bsdtar -O -xf "${srcdir}/luneta-${pkgver}-linux-amd64.deb" data.tar.* | bsdtar -C "${pkgdir}" --no-same-owner -xf -
+  bsdtar -O -xf "${srcdir}/luneta-${pkgver}-linux-amd64.deb" data.tar.gz | bsdtar -C "${pkgdir}" --no-same-owner -xf -
   chmod 755 "${pkgdir}/usr/bin/luneta-desktop"
+  ln -s /usr/bin/luneta-desktop "${pkgdir}/usr/bin/luneta"
 }

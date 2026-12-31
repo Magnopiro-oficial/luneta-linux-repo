@@ -1,0 +1,34 @@
+name: Validate AUR Package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'aur/**'
+      - '.github/workflows/validate-aur.yml'
+  workflow_dispatch:
+
+jobs:
+  aur-build:
+    runs-on: ubuntu-24.04
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate PKGBUILD, .SRCINFO and build package
+        run: |
+          pacman -Sy --noconfirm --needed binutils libarchive git
+          useradd -m builder
+          cp -r aur/luneta-bin /home/builder/luneta-bin
+          chown -R builder:builder /home/builder/luneta-bin
+          su - builder -c '
+            set -euo pipefail
+            cd ~/luneta-bin
+            makepkg --printsrcinfo > /tmp/generated.SRCINFO
+            diff -u .SRCINFO /tmp/generated.SRCINFO
+            makepkg -s --noconfirm --nodeps
+            ls -lh *.pkg.tar.*
+            bsdtar -tf *.pkg.tar.* | grep -E "usr/bin/luneta(-desktop)?|usr/share/applications/Luneta.desktop"
+          '

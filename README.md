@@ -1,10 +1,11 @@
-# Luneta — Repositórios Oficiais Linux (APT, RPM, AUR, Nix e OBS)
+# Luneta — Repositórios Oficiais Linux (APT, RPM, AUR, Nix, AppImage e OBS)
 
 Pacotes e repositórios oficiais do aplicativo desktop **Luneta** para Linux (`x86_64` / `amd64`), leitor de quadrinhos digitais, webtoons e mangás independentes.
 
 - **Site oficial:** https://luneta.online
 - **Leitor web:** https://app.luneta.online
-- **Downloads diretos (`.deb`, `.rpm`, `.AppImage`):** https://luneta.online/downloads/
+- **GitHub Releases (`.deb`, `.rpm`, `.AppImage`, `SHA256SUMS.txt`):** https://github.com/Magnopiro-oficial/luneta-linux-repo/releases
+- **Downloads diretos:** https://luneta.online/downloads/
 - **Fingerprint GPG (APT):** `53A7840FF71637237D02F1BC31EC4C21AC092624`
 
 ---
@@ -35,7 +36,15 @@ sudo dnf install luneta
 
 ---
 
-## 3. Arch Linux, Manjaro, EndeavourOS (AUR / `makepkg`)
+## 3. Arch Linux, Manjaro, EndeavourOS, SteamOS (AUR / `makepkg`)
+
+Com `yay` ou `paru` (após publicação no AUR):
+
+```bash
+yay -S luneta-bin
+```
+
+Ou instalando diretamente deste repositório com `makepkg`:
 
 ```bash
 git clone https://github.com/Magnopiro-oficial/luneta-linux-repo.git
@@ -43,11 +52,22 @@ cd luneta-linux-repo/aur/luneta-bin
 makepkg -si
 ```
 
-> Os arquivos `PKGBUILD` e `.SRCINFO` em `aur/luneta-bin/` estão prontos para envio ao `aur.archlinux.org/luneta-bin.git`.
+> Os arquivos `PKGBUILD` e `.SRCINFO` em `aur/luneta-bin/` são validados automaticamente em container `archlinux:base-devel` e seguem o formato pronto para `aur.archlinux.org/luneta-bin.git`.
 
 ---
 
-## 4. NixOS / Nix Flake
+## 4. AppImage (qualquer distribuição Linux `x86_64`)
+
+Baixe `luneta-0.1.0-linux-x86_64.AppImage` nas [GitHub Releases](https://github.com/Magnopiro-oficial/luneta-linux-repo/releases) ou em https://luneta.online/downloads/:
+
+```bash
+chmod +x luneta-0.1.0-linux-x86_64.AppImage
+./luneta-0.1.0-linux-x86_64.AppImage
+```
+
+---
+
+## 5. NixOS / Nix Flake
 
 ```bash
 nix run github:Magnopiro-oficial/luneta-linux-repo
@@ -57,6 +77,6 @@ nix run github:Magnopiro-oficial/luneta-linux-repo
 
 ---
 
-## 5. openSUSE Build Service (OBS)
+## 6. openSUSE Build Service (OBS)
 
 O manifesto RPM spec para importação no openSUSE OBS está em `obs/luneta.spec`.

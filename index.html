@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luneta — Repositórios Linux (APT, RPM e AUR)</title>
+  <title>Luneta — Repositórios Linux (APT, RPM, AUR, Nix e AppImage)</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #18181b; }
     pre { background: #18181b; color: #f4f4f5; padding: 1rem; border-radius: 8px; overflow-x: auto; }
@@ -14,9 +14,9 @@
 </head>
 <body>
   <h1>Luneta — Repositórios Oficiais Linux</h1>
-  <p>Instale o aplicativo desktop da <a href="https://luneta.online">Luneta</a> via APT, DNF/RPM ou Arch Linux.</p>
+  <p>Instale o aplicativo desktop da <a href="https://luneta.online">Luneta</a> via APT, DNF/RPM, Arch/AUR, NixOS ou AppImage (com atualizações assinadas).</p>
 
-  <h2>Debian / Ubuntu / Mint (APT)</h2>
+  <h2>Debian / Ubuntu / Mint / Pop!_OS (APT)</h2>
   <pre><code>curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/luneta-archive-keyring.gpg | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
 echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/apt stable main" | sudo tee /etc/apt/sources.list.d/luneta.list
 sudo apt update &amp;&amp; sudo apt install luneta</code></pre>
@@ -25,11 +25,15 @@ sudo apt update &amp;&amp; sudo apt install luneta</code></pre>
   <pre><code>sudo curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/rpm/luneta.repo -o /etc/yum.repos.d/luneta.repo
 sudo dnf install luneta</code></pre>
 
-  <h2>Arch Linux (PKGBUILD / AUR)</h2>
+  <h2>Arch Linux / Manjaro / SteamOS (AUR / PKGBUILD)</h2>
   <pre><code>git clone https://github.com/Magnopiro-oficial/luneta-linux-repo.git
 cd luneta-linux-repo/aur/luneta-bin
 makepkg -si</code></pre>
 
-  <p><a href="luneta-archive-keyring.asc">Chave GPG pública (.asc)</a> · <a href="https://github.com/Magnopiro-oficial/luneta-linux-repo">Repositório no GitHub</a></p>
+  <h2>NixOS / Nix Flake</h2>
+  <pre><code>nix run github:Magnopiro-oficial/luneta-linux-repo</code></pre>
+
+  <h2>GitHub Releases &amp; AppImage</h2>
+  <p><a href="https://github.com/Magnopiro-oficial/luneta-linux-repo/releases">Baixar .deb, .rpm e .AppImage nas GitHub Releases</a> · <a href="luneta-archive-keyring.asc">Chave GPG pública (.asc)</a> · <a href="https://github.com/Magnopiro-oficial/luneta-linux-repo">Repositório no GitHub</a></p>
 </body>
 </html>
