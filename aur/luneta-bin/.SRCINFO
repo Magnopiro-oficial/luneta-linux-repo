@@ -1,6 +1,6 @@
 pkgbase = luneta-bin
 	pkgdesc = Leitor desktop de quadrinhos digitais, webtoons e mangás independentes da Luneta
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://luneta.online
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = luneta-bin
 	depends = hicolor-icon-theme
 	provides = luneta
 	conflicts = luneta
-	noextract = luneta-0.1.0-linux-amd64.deb
+	noextract = luneta-0.1.1-linux-amd64.deb
 	options = !strip
-	source = luneta-0.1.0-linux-amd64.deb::https://luneta.online/downloads/luneta-0.1.0-linux-amd64.deb
-	sha256sums = d1b2d30887c812076f415fe8c53aba5b452d577e92ecfb3eade74c324b23ae9f
+	source = luneta-0.1.1-linux-amd64.deb::https://luneta.online/downloads/luneta-0.1.1-linux-amd64.deb
+	sha256sums = a745f454b0fd2a7b6ab4cb5c439da82e21ae99d449f042a6f1189b5bcd140150
 
 pkgname = luneta-bin

@@ -1,5 +1,5 @@
 Name:           luneta
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Leitor desktop de quadrinhos digitais, webtoons e mangás da Luneta
 
@@ -38,5 +38,8 @@ cp -a %{name}-%{version}/usr %{buildroot}/usr
 /usr/share/icons/hicolor/*/apps/luneta-desktop.png
 
 %changelog
+* Thu Dec 31 2026 Lucas Cardeal <lunetacomics@gmail.com> - 0.1.1-1
+- Release 0.1.1: leitura autenticada obrigatória e correção de sessão no leitor
+
 * Wed Dec 30 2026 Lucas Cardeal <lunetacomics@gmail.com> - 0.1.0-1
 - Initial Linux release 0.1.0

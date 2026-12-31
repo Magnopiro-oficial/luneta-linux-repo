@@ -6,11 +6,11 @@
 
 let
   pname = "luneta";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchurl {
     url = "https://luneta.online/downloads/luneta-${version}-linux-x86_64.AppImage";
-    hash = "sha256-8db8aoACA8zMxKzjdOfbMc6DxBqOKa9FP5Jj4/S5R2k=";
+    hash = "sha256-/Ox92J861c44BNYNiB35Vtd41qK8B+SgDtxi/83TJ7o=";
   };
 
   appimageContents = appimageTools.extractType2 {

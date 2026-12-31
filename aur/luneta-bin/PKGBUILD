@@ -1,6 +1,6 @@
 # Maintainer: Luneta <lunetacomics@gmail.com>
 pkgname=luneta-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Leitor desktop de quadrinhos digitais, webtoons e mangás independentes da Luneta"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('luneta')
 options=('!strip')
 noextract=("luneta-${pkgver}-linux-amd64.deb")
 source=("luneta-${pkgver}-linux-amd64.deb::https://luneta.online/downloads/luneta-${pkgver}-linux-amd64.deb")
-sha256sums=('d1b2d30887c812076f415fe8c53aba5b452d577e92ecfb3eade74c324b23ae9f')
+sha256sums=('a745f454b0fd2a7b6ab4cb5c439da82e21ae99d449f042a6f1189b5bcd140150')
 
 package() {
   bsdtar -O -xf "${srcdir}/luneta-${pkgver}-linux-amd64.deb" data.tar.gz | bsdtar -C "${pkgdir}" --no-same-owner -xf -

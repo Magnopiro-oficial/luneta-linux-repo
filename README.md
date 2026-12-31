@@ -58,11 +58,11 @@ makepkg -si
 
 ## 4. AppImage (qualquer distribuição Linux `x86_64`)
 
-Baixe `luneta-0.1.0-linux-x86_64.AppImage` nas [GitHub Releases](https://github.com/Magnopiro-oficial/luneta-linux-repo/releases) ou em https://luneta.online/downloads/:
+Baixe `luneta-0.1.1-linux-x86_64.AppImage` nas [GitHub Releases](https://github.com/Magnopiro-oficial/luneta-linux-repo/releases) ou em https://luneta.online/downloads/:
 
 ```bash
-chmod +x luneta-0.1.0-linux-x86_64.AppImage
-./luneta-0.1.0-linux-x86_64.AppImage
+chmod +x luneta-0.1.1-linux-x86_64.AppImage
+./luneta-0.1.1-linux-x86_64.AppImage
 ```
 
 ---
