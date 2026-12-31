@@ -1,4 +1,4 @@
-# Luneta — Repositórios Oficiais Linux (APT, RPM e AUR)
+# Luneta — Repositórios Oficiais Linux (APT, RPM, AUR, Nix e OBS)
 
 Pacotes e repositórios oficiais do aplicativo desktop **Luneta** para Linux (`x86_64` / `amd64`), leitor de quadrinhos digitais, webtoons e mangás independentes.
 
@@ -43,4 +43,20 @@ cd luneta-linux-repo/aur/luneta-bin
 makepkg -si
 ```
 
-> Os arquivos `PKGBUILD` e `.SRCINFO` em `aur/luneta-bin/` também estão prontos para envio ao `aur.archlinux.org/luneta-bin.git`.
+> Os arquivos `PKGBUILD` e `.SRCINFO` em `aur/luneta-bin/` estão prontos para envio ao `aur.archlinux.org/luneta-bin.git`.
+
+---
+
+## 4. NixOS / Nix Flake
+
+```bash
+nix run github:Magnopiro-oficial/luneta-linux-repo
+```
+
+> A definição `nix/package.nix` segue o padrão `pkgs/by-name/lu/luneta/package.nix` para submissão ao `NixOS/nixpkgs`.
+
+---
+
+## 5. openSUSE Build Service (OBS)
+
+O manifesto RPM spec para importação no openSUSE OBS está em `obs/luneta.spec`.

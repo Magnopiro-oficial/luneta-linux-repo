@@ -1,0 +1,23 @@
+name: Validate Nix Flake
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'flake.nix'
+      - 'nix/**'
+      - '.github/workflows/validate-nix.yml'
+  workflow_dispatch:
+
+jobs:
+  nix-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Build Luneta Nix package
+        run: nix build .#luneta --no-link --print-out-paths
