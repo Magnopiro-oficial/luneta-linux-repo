@@ -12,10 +12,10 @@ Pacotes e repositórios oficiais do aplicativo desktop **Luneta** para Linux (`x
 ## 1. Debian, Ubuntu, Linux Mint, Pop!_OS (APT — assinado com GPG)
 
 ```bash
-curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/luneta-archive-keyring.gpg \
+curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/luneta-archive-keyring.gpg \
   | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
 
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://magnopiro-oficial.github.io/luneta-linux-repo/apt stable main" \
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/luneta.list
 
 sudo apt update
@@ -27,7 +27,7 @@ sudo apt install luneta
 ## 2. Fedora, RHEL, Rocky, AlmaLinux, openSUSE (RPM / DNF)
 
 ```bash
-sudo curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/rpm/luneta.repo \
+sudo curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/rpm/luneta.repo \
   -o /etc/yum.repos.d/luneta.repo
 
 sudo dnf install luneta

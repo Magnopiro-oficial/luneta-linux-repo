@@ -17,12 +17,12 @@
   <p>Instale o aplicativo desktop da <a href="https://luneta.online">Luneta</a> via APT, DNF/RPM ou Arch Linux.</p>
 
   <h2>Debian / Ubuntu / Mint (APT)</h2>
-  <pre><code>curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/luneta-archive-keyring.gpg | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://magnopiro-oficial.github.io/luneta-linux-repo/apt stable main" | sudo tee /etc/apt/sources.list.d/luneta.list
+  <pre><code>curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/luneta-archive-keyring.gpg | sudo tee /usr/share/keyrings/luneta-archive-keyring.gpg >/dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/luneta-archive-keyring.gpg] https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/apt stable main" | sudo tee /etc/apt/sources.list.d/luneta.list
 sudo apt update &amp;&amp; sudo apt install luneta</code></pre>
 
   <h2>Fedora / RHEL / openSUSE (RPM / DNF)</h2>
-  <pre><code>sudo curl -fsSL https://magnopiro-oficial.github.io/luneta-linux-repo/rpm/luneta.repo -o /etc/yum.repos.d/luneta.repo
+  <pre><code>sudo curl -fsSL https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/rpm/luneta.repo -o /etc/yum.repos.d/luneta.repo
 sudo dnf install luneta</code></pre>
 
   <h2>Arch Linux (PKGBUILD / AUR)</h2>

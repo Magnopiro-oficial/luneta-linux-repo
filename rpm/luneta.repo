@@ -1,6 +1,6 @@
 [luneta]
 name=Luneta Linux Repository
-baseurl=https://magnopiro-oficial.github.io/luneta-linux-repo/rpm/$basearch/
+baseurl=https://raw.githubusercontent.com/Magnopiro-oficial/luneta-linux-repo/main/rpm/$basearch/
 enabled=1
 gpgcheck=0
 repo_gpgcheck=0

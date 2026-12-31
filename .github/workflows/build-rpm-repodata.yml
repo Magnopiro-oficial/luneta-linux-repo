@@ -1,0 +1,35 @@
+name: Build RPM repodata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rpm/x86_64/*.rpm'
+      - '.github/workflows/build-rpm-repodata.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repodata:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install createrepo_c
+        run: sudo apt-get update && sudo apt-get install -y createrepo-c
+
+      - name: Generate RPM repository metadata
+        run: createrepo_c --update rpm/x86_64
+
+      - name: Commit updated repodata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rpm/x86_64/repodata
+          if ! git diff --cached --quiet; then
+            git commit -m "Update RPM repodata [skip ci]"
+            git push origin HEAD:main
+          fi
